@@ -10,6 +10,7 @@ using Arc.Api.Networking;
 using ConsolesForever.Client;
 using ConsolesForever.Client.Gui.Scenes;
 using ConsolesForever.Client.Players;
+using ConsolesForever.Menus;
 using ConsolesForever.Client.Renderer.Entities.Players;
 using ConsolesForever.Platform.Pc;
 
@@ -17,8 +18,7 @@ namespace ArcBackpacks;
 
 public sealed class BackpacksClient : IClientModInitializer
 {
-    private const int None = -3;
-    private static readonly int[] s_requested = { None, None, None, None };
+    private int?[] _requested;
     private KeyBinding _open;
 
     public void OnInitializeClient()
@@ -27,6 +27,23 @@ public sealed class BackpacksClient : IClientModInitializer
             (handler, inventory, title) => new BackpackScreen(handler, inventory, title));
         _open = KeyBindingHelper.RegisterKeyBinding(new KeyBinding("key.arcbackpacks.open", Sdl3.SdlScancodeB,
             "category.arcbackpacks"));
+        InventorySlotAction open = new InventorySlotAction("gui.arcbackpacks.prompt.open", (screen, slot) =>
+        {
+            var inventory = (InventoryMenu)screen.Menu;
+            _requested ??= new int?[Minecraft.GetInstance().LocalPlayers.Length];
+            _requested[screen.GetPad()] = slot.Container == inventory.Player.Inventory
+                ? slot.ContainerSlot
+                : Backpacks.WornSlot;
+        });
+        InventorySlotAction.Secondary.Register((screen, slot) =>
+        {
+            if (slot.GetItem().GetItem() is not BackpackItem)
+                return null;
+            var inventory = (InventoryMenu)screen.Menu;
+            return slot.Container == inventory.Player.Inventory || slot.GetItem() == Backpacks.WornBy(inventory.Player)
+                ? open
+                : null;
+        });
         ClientTickEvents.EndClientTick.Register(Tick);
         ButtonPromptCallback.Event.Register(OfferOpen);
         LivingEntityFeatureRendererRegistrationCallback.Event.Register((entityType, renderer, helper) =>
@@ -34,11 +51,6 @@ public sealed class BackpacksClient : IClientModInitializer
             if (renderer is PlayerRenderer)
                 helper.Register(new WornPackLayer(renderer));
         });
-    }
-
-    internal static void OpenFromInventory(int pad, int slot)
-    {
-        s_requested[pad] = slot;
     }
 
     private void Tick(Minecraft client)
@@ -50,11 +62,15 @@ public sealed class BackpacksClient : IClientModInitializer
             return;
         if (pressed && client.Player != null && !ConsoleUIController.Instance.GetMenuDisplayed(client.Player.UserIndex))
             Send(client.Player, BackpackOpening.FirstPack);
-        for (int pad = 0; pad < s_requested.Length; pad++)
+        if (_requested == null)
+            return;
+        for (int pad = 0; pad < _requested.Length; pad++)
         {
-            int slot = s_requested[pad];
-            s_requested[pad] = None;
-            if (slot == None || client.LocalPlayers[pad] == null)
+            if (!_requested[pad].HasValue)
+                continue;
+            int slot = _requested[pad].Value;
+            _requested[pad] = null;
+            if (client.LocalPlayers[pad] == null)
                 continue;
             ConsoleUIController.Instance.CloseUIScenes(pad, false);
             Send(client.LocalPlayers[pad], slot);
