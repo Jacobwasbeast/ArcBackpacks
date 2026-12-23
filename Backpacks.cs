@@ -1,5 +1,6 @@
 using Arc;
 using Arc.Api.BlockEntities;
+using Arc.Api.Event.Player;
 using Arc.Api.ItemGroups;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Registries;
@@ -37,6 +38,7 @@ public sealed class Backpacks : IModInitializer
         MenuType = ScreenHandlerRegistry.RegisterExtended(new Identifier("arcbackpacks:backpack"),
             (syncId, inventory, buffer) => new BackpackMenu(inventory, buffer));
         BackpackOpening.Register();
+        PlayerItemPickupEvents.Insert.Register(UpgradeEffects.PickUp);
 
         void Register(string name, int capacity, int upgradeSlots, ArcItemSettings settings = null)
         {

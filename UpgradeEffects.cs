@@ -6,7 +6,6 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Server.Levels;
 using ConsolesForever.Server.Players;
-using ConsolesForever.Stats;
 
 namespace ArcBackpacks;
 
@@ -16,26 +15,15 @@ internal static class UpgradeEffects
     private const int MagnetInterval = 10;
     private const int MainSlots = 36;
     private const uint OffHandSlot = 40;
-    private const int ItemLife = 6000;
-    private const int OwnerTime = 200;
 
-    internal static bool PickUp(ServerPlayer player, ItemInstance stack)
+    internal static void PickUp(ServerPlayer player, ItemInstance stack)
     {
-        ItemInstance original = stack.Copy();
         for (int slot = Backpacks.WornSlot; slot < player.Inventory.GetContainerSize() && !stack.IsEmpty(); slot++)
         {
             ItemInstance pack = Backpacks.PackAt(player, slot);
             if (!pack.IsEmpty() && BackpackStorage.IdOf(pack).Length != 0)
                 PickUp(BackpackStorage.Open((ServerLevel)player.Level, pack), stack);
         }
-
-        int stored = original.GetCount() - stack.GetCount();
-        if (stored == 0)
-            return false;
-        original.SetCount(stored);
-        player.HandleCollectItem(original);
-        player.AwardStat(GenericStats.ItemsCollected(original), GenericStats.ParamItemsCollected(original));
-        return true;
     }
 
     internal static void Tick(ServerPlayer player, ItemInstance pack)
@@ -89,7 +77,7 @@ internal static class UpgradeEffects
         {
             var entity = (ItemEntity)found[i];
             ItemInstance stack = entity.GetItem();
-            if (entity.Removed || entity.PickupDelay != 0 || stack.IsEmpty() || IsReserved(entity, player) ||
+            if (!entity.CanBePickedUpBy(player) || stack.IsEmpty() ||
                 !settings.Allows(stack, contents))
                 continue;
             int moved = contents.Insert(stack);
@@ -101,11 +89,6 @@ internal static class UpgradeEffects
             else
                 entity.SetItem(stack);
         }
-    }
-
-    private static bool IsReserved(ItemEntity entity, ServerPlayer player)
-    {
-        return entity.Owner.Length != 0 && ItemLife - entity.Age > OwnerTime && entity.Owner != player?.GetName();
     }
 
     private static void Refill(ServerPlayer player, BackpackInventory contents, UpgradeSettings settings)
