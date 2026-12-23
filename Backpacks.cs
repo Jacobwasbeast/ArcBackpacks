@@ -4,6 +4,7 @@ using Arc.Api.Event.Player;
 using Arc.Api.ItemGroups;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Registries;
+using Arc.Api.Recipes;
 using Arc.Api.ScreenHandler;
 using Arc.Api.Util;
 using ArcCurios;
@@ -23,6 +24,7 @@ public sealed class Backpacks : IModInitializer
     public void OnInitialize()
     {
         Curios.RequestSlot(CurioSlots.Back);
+        SmithingRecipeRegistry.RegisterCounted(new Identifier("arcbackpacks:smithing"));
         var builder = ArcBlockEntityTypeBuilder.Create(() => new BackpackBlockEntity());
         Register("leather_backpack", 9, 1);
         Register("iron_backpack", 18, 2);
