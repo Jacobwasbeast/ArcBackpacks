@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing",
+  "base": {
+    "item": "arcbackpacks:magnet_upgrade"
+  },
+  "addition": {
+    "item": "minecraft:gold_block"
+  },
+  "result": {
+    "item": "arcbackpacks:advanced_magnet_upgrade"
+  }
+}

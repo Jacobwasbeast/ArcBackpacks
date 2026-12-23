@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "arcbackpacks:leather_backpack",
+    "arcbackpacks:iron_backpack",
+    "arcbackpacks:gold_backpack",
+    "arcbackpacks:diamond_backpack",
+    "arcbackpacks:netherite_backpack"
+  ]
+}

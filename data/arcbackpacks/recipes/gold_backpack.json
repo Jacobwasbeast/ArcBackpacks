@@ -1,0 +1,13 @@
+{
+  "type": "arcbackpacks:smithing",
+  "base": {
+    "item": "arcbackpacks:iron_backpack"
+  },
+  "addition": {
+    "item": "minecraft:gold_block",
+    "count": 2
+  },
+  "result": {
+    "item": "arcbackpacks:gold_backpack"
+  }
+}

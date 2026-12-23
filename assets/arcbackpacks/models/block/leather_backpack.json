@@ -1,0 +1,6 @@
+{
+  "parent": "arcbackpacks:block/backpack",
+  "textures": {
+    "pack": "arcbackpacks:block/leather_backpack"
+  }
+}
