@@ -35,7 +35,7 @@ internal sealed class BackpackStorage : SavedData
         }
 
         BackpackStorage storage =
-            PersistentStateManager.getOrCreate(level, StateName(id), name => new BackpackStorage(name));
+            PersistentStateManager.GetOrCreate(level, StateName(id), name => new BackpackStorage(name));
         var item = (BackpackItem)pack.GetItem();
         storage.Inventory.Grow(item.Capacity);
         storage.Upgrades.Grow(item.UpgradeSlots);
@@ -51,7 +51,7 @@ internal sealed class BackpackStorage : SavedData
         do
         {
             id = random.NextLong().ToString("x16") + random.NextLong().ToString("x16");
-        } while (PersistentStateManager.get(level, StateName(id), name => new BackpackStorage(name)) != null);
+        } while (PersistentStateManager.Get(level, StateName(id), name => new BackpackStorage(name)) != null);
 
         return id;
     }

@@ -10,7 +10,7 @@ using ConsolesForever.Menus.Slots;
 
 namespace ArcBackpacks;
 
-public sealed class BackpackMenu : AbstractContainerMenu, TypedScreenHandler
+public sealed class BackpackMenu : AbstractContainerMenu, ITypedScreenHandler
 {
     internal const int FilterSlots = 16;
     internal const int HotbarSize = 9;
@@ -23,8 +23,8 @@ public sealed class BackpackMenu : AbstractContainerMenu, TypedScreenHandler
     private readonly ItemInstance[] _filter = new ItemInstance[FilterSlots];
     private UpgradeSettings _shown;
 
-    internal BackpackMenu(Inventory inventory, PacketByteBuf data) : this(inventory, data.readItemStack(),
-        new BackpackInventory(null, data.readVarInt()), new UpgradeInventory(null, data.readVarInt()))
+    internal BackpackMenu(Inventory inventory, PacketByteBuf data) : this(inventory, data.ReadItemStack(),
+        new BackpackInventory(null, data.ReadVarInt()), new UpgradeInventory(null, data.ReadVarInt()))
     {
     }
 
@@ -67,7 +67,7 @@ public sealed class BackpackMenu : AbstractContainerMenu, TypedScreenHandler
     internal bool ShowsUpgrades { get; private set; }
     internal UpgradeSettings Settings => _upgrades.SettingsAt(Selected);
 
-    public ScreenHandlerTypeBase getType() => Backpacks.MenuType;
+    public ScreenHandlerTypeBase GetHandlerType() => Backpacks.MenuType;
 
     internal bool IsOpenPack(ItemInstance stack)
     {

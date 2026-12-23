@@ -15,24 +15,24 @@ using ConsolesForever.Platform.Pc;
 
 namespace ArcBackpacks;
 
-public sealed class BackpacksClient : ClientModInitializer
+public sealed class BackpacksClient : IClientModInitializer
 {
     private const int None = -3;
     private static readonly int[] s_requested = { None, None, None, None };
     private KeyBinding _open;
 
-    public void onInitializeClient()
+    public void OnInitializeClient()
     {
-        ScreenRegistry.register(Backpacks.MenuType,
+        ScreenRegistry.Register(Backpacks.MenuType,
             (handler, inventory, title) => new BackpackScreen(handler, inventory, title));
-        _open = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcbackpacks.open", Sdl3.SdlScancodeB,
+        _open = KeyBindingHelper.RegisterKeyBinding(new KeyBinding("key.arcbackpacks.open", Sdl3.SdlScancodeB,
             "category.arcbackpacks"));
-        ClientTickEvents.END_CLIENT_TICK.register(Tick);
-        ButtonPromptCallback.EVENT.register(OfferOpen);
-        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, renderer, helper) =>
+        ClientTickEvents.EndClientTick.Register(Tick);
+        ButtonPromptCallback.Event.Register(OfferOpen);
+        LivingEntityFeatureRendererRegistrationCallback.Event.Register((entityType, renderer, helper) =>
         {
             if (renderer is PlayerRenderer)
-                helper.register(new WornPackLayer(renderer));
+                helper.Register(new WornPackLayer(renderer));
         });
     }
 
@@ -44,7 +44,7 @@ public sealed class BackpacksClient : ClientModInitializer
     private void Tick(Minecraft client)
     {
         bool pressed = false;
-        while (_open.wasPressed())
+        while (_open.WasPressed())
             pressed = true;
         if (client.Level == null)
             return;
@@ -63,18 +63,18 @@ public sealed class BackpacksClient : ClientModInitializer
 
     private static void Send(LocalPlayer player, int slot)
     {
-        PacketByteBuf buffer = PacketByteBufs.create();
-        buffer.writeByte(slot);
-        player.PacketListener.Send(ClientPlayNetworking.createC2SPacket(BackpackOpening.Channel, buffer));
+        PacketByteBuf buffer = PacketByteBufs.Create();
+        buffer.WriteByte(slot);
+        player.PacketListener.Send(ClientPlayNetworking.CreateC2SPacket(BackpackOpening.Channel, buffer));
     }
 
     private static void OfferOpen(ButtonPrompts prompts)
     {
-        bool sneaking = prompts.getPlayer().IsSneaking();
-        if (prompts.getTargetBlock()?.GetBlock() is BackpackBlock && !sneaking)
-            prompts.setUse("gui.arcbackpacks.prompt.open");
-        else if (prompts.getHeldItem().GetItem() is BackpackItem)
-            prompts.setUse(sneaking && prompts.getTargetBlock() != null
+        bool sneaking = prompts.GetPlayer().IsSneaking();
+        if (prompts.GetTargetBlock()?.GetBlock() is BackpackBlock && !sneaking)
+            prompts.SetUse("gui.arcbackpacks.prompt.open");
+        else if (prompts.GetHeldItem().GetItem() is BackpackItem)
+            prompts.SetUse(sneaking && prompts.GetTargetBlock() != null
                 ? "gui.arcbackpacks.prompt.place"
                 : "gui.arcbackpacks.prompt.open");
     }

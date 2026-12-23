@@ -33,7 +33,7 @@ internal sealed class BackpackBlock : BaseEntityBlock
 
     public override BlockEntity NewBlockEntity(Level level, int data)
     {
-        return Backpacks.EntityType.instantiate();
+        return Backpacks.EntityType.Instantiate();
     }
 
     public override BlockRenderShape GetRenderShape(BlockState state) => BlockRenderShape.Model;

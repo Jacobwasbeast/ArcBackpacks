@@ -6,14 +6,14 @@ using ConsolesForever.Server.Levels;
 
 namespace ArcBackpacks;
 
-internal sealed class BackpackBlockEntity : BlockEntity, Tickable
+internal sealed class BackpackBlockEntity : BlockEntity, ITickable
 {
     private const string Contents = "Backpack";
     private ItemInstance _pack = ItemInstance.Empty;
 
     internal ItemInstance Pack => _pack;
 
-    public override ulong GetType() => Backpacks.EntityType.getGameType();
+    public override ulong GetType() => Backpacks.EntityType.GetGameType();
 
     public override BlockEntity Clone()
     {

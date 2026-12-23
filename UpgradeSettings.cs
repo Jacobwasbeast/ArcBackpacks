@@ -39,7 +39,7 @@ public sealed class UpgradeSettings
             int slot = entry.GetInt(SlotTag);
             if (slot < 0 || slot >= _items.Length)
                 continue;
-            _items[slot] = Registry.ITEM.get(new Identifier(entry.GetString(ItemTag)));
+            _items[slot] = Registry.Items.Get(new Identifier(entry.GetString(ItemTag)));
             _targets[slot] = entry.GetInt(TargetTag);
         }
     }
@@ -126,8 +126,8 @@ public sealed class UpgradeSettings
 
     private bool Matches(Item filter, Item item)
     {
-        return filter == item || (SameMod && Registry.ITEM.getId(filter).getNamespace() ==
-            Registry.ITEM.getId(item).getNamespace());
+        return filter == item || (SameMod && Registry.Items.GetId(filter).GetNamespace() ==
+            Registry.Items.GetId(item).GetNamespace());
     }
 
     private void Write(bool enabled, FilterMode mode, bool sameMod)
@@ -146,7 +146,7 @@ public sealed class UpgradeSettings
                 continue;
             var entry = new CompoundTag();
             entry.PutInt(SlotTag, i);
-            entry.PutString(ItemTag, Registry.ITEM.getId(_items[i]).ToString());
+            entry.PutString(ItemTag, Registry.Items.GetId(_items[i]).ToString());
             if (_targets[i] != 0)
                 entry.PutInt(TargetTag, _targets[i]);
             filter.Add(entry);

@@ -396,7 +396,7 @@ public sealed partial class BackpackScreen : HandledScreen<BackpackMenu>
         string count = handler.UsedSlots() + " / " + handler.Capacity;
         float right = _lastScroll > 0 ? ColumnX + ColumnWidth : GridX + WideColumns * StageSlot;
         float countX = right - painter.ScaledWidth(count, 1.0f) / StageScale;
-        string name = painter.Trim(getTitle(), (int)((countX - LabelX - ListGap) * StageScale));
+        string name = painter.Trim(GetTitle(), (int)((countX - LabelX - ListGap) * StageScale));
         StageLabel(painter, name, LabelX, BodyY + TitleTop, countX, false);
         StageLabel(painter, count, countX, BodyY + TitleTop, right + ColumnWidth, false);
         DrawSection(painter, BackpackSections.Contents);

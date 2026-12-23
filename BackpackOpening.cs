@@ -11,7 +11,7 @@ using ConsolesForever.Server.Players;
 
 namespace ArcBackpacks;
 
-internal sealed class BackpackOpening : ExtendedScreenHandlerFactory
+internal sealed class BackpackOpening : IExtendedScreenHandlerFactory
 {
     internal const int FirstPack = -2;
     internal static readonly Identifier Channel = new("arcbackpacks:open");
@@ -28,9 +28,9 @@ internal sealed class BackpackOpening : ExtendedScreenHandlerFactory
 
     internal static void Register()
     {
-        ServerPlayNetworking.registerGlobalReceiver(Channel, (server, player, handler, buffer, sender) =>
+        ServerPlayNetworking.RegisterGlobalReceiver(Channel, (server, player, handler, buffer, sender) =>
         {
-            int slot = buffer.readByte();
+            int slot = buffer.ReadByte();
             Open(player, slot == FirstPack ? FindPack(player) : slot);
         });
     }
@@ -45,21 +45,21 @@ internal sealed class BackpackOpening : ExtendedScreenHandlerFactory
     internal static void Open(ServerPlayer player, ItemInstance pack, BlockPos? placed)
     {
         if (!pack.IsEmpty() && player.IsAlive() && !player.IsSpectator())
-            player.openHandledScreen(new BackpackOpening(player, pack, placed));
+            player.OpenHandledScreen(new BackpackOpening(player, pack, placed));
     }
 
-    public AbstractContainerMenu createMenu(int syncId, Inventory inventory, Player player)
+    public AbstractContainerMenu CreateMenu(int syncId, Inventory inventory, Player player)
     {
         return new BackpackMenu(inventory, _storage, _pack, _placed);
     }
 
     public string GetDisplayName() => _pack.GetHoverName();
 
-    public void writeScreenOpeningData(ServerPlayer player, PacketByteBuf buf)
+    public void WriteScreenOpeningData(ServerPlayer player, PacketByteBuf buf)
     {
-        buf.writeItemStack(_pack);
-        buf.writeVarInt(_storage.Inventory.Size);
-        buf.writeVarInt(_storage.Upgrades.Size);
+        buf.WriteItemStack(_pack);
+        buf.WriteVarInt(_storage.Inventory.Size);
+        buf.WriteVarInt(_storage.Upgrades.Size);
     }
 
     private static int FindPack(ServerPlayer player)
