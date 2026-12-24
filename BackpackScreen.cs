@@ -165,7 +165,7 @@ public sealed partial class BackpackScreen : HandledScreen<BackpackMenu>
             DrawUpgrades(painter);
         else
             DrawContents(painter);
-        StageLabel(painter, L10N.GetString((int)StringId.Inventory), LabelX + _sideX,
+        StageLabel(painter, L10N.GetString(StringId.Inventory), LabelX + _sideX,
             InventoryLabelY + _sideY - (_sideX == 0.0f ? 0.0f : 3.0f), ColumnX + _sideX, false);
         DrawSection(painter, BackpackSections.Inventory);
         DrawSection(painter, BackpackSections.Hotbar);
@@ -367,7 +367,7 @@ public sealed partial class BackpackScreen : HandledScreen<BackpackMenu>
 
     private static string Text(string key) => L10N.GetString(TextId(key));
 
-    private static int TextId(string key) => L10N.KeyId("gui.arcbackpacks." + key);
+    private static string TextId(string key) => "gui.arcbackpacks." + key;
 
     private void LayoutContents()
     {

@@ -15,9 +15,9 @@ public sealed partial class BackpackScreen
     private const int QuickMovePrompt = 3;
     private const int LeftTriggerPrompt = 4;
     private const int RightStickPrompt = 9;
-    private const int KeepPrompt = 0;
-    private int[] _prompts = new int[PromptCount];
-    private int[] _nextPrompts = new int[PromptCount];
+    private const string KeepPrompt = null;
+    private string[] _prompts = new string[PromptCount];
+    private string[] _nextPrompts = new string[PromptCount];
 
     public override uint OverrideTooltips(SceneSection section, ItemInstance slotItem, bool carriedIsItem,
         bool slotIsItem, bool carriedSameAsSlot, int slotSpace, ref ToolTipItem buttonA, ref ToolTipItem buttonX,
@@ -70,7 +70,7 @@ public sealed partial class BackpackScreen
     {
         Array.Clear(_nextPrompts);
         if (_picking)
-            _nextPrompts[BackPrompt] = (int)StringId.TooltipsBack;
+            _nextPrompts[BackPrompt] = StringId.TooltipsBack;
         else if (handler.ShowsUpgrades)
             PromptUpgrades(_nextPrompts);
         else
@@ -84,7 +84,7 @@ public sealed partial class BackpackScreen
         UpdateMenuTooltips();
     }
 
-    private void PromptContents(int[] prompts)
+    private void PromptContents(string[] prompts)
     {
         if (CurrentSection == BackpackSections.Sort)
             prompts[AcceptPrompt] = TextId("prompt.sort");
@@ -105,7 +105,7 @@ public sealed partial class BackpackScreen
         return GetSlotItem(CurrentSection, CurrentSlotY * GetSectionColumns(CurrentSection) + CurrentSlotX);
     }
 
-    private void PromptUpgrades(int[] prompts)
+    private void PromptUpgrades(string[] prompts)
     {
         UpgradeSettings settings = handler.Settings;
         if (settings == null || !IsSectionSlotList(CurrentSection))
