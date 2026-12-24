@@ -15,7 +15,7 @@
   },
   "depends": {
     "arcloader": ">=0.2.0",
-    "arc-api": ">=0.6.0",
+    "arc-api": ">=0.45.0",
     "arccurios": ">=0.2.0"
   }
 }

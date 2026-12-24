@@ -55,25 +55,24 @@ public sealed class BackpacksClient : IClientModInitializer
 
     private void Tick(Minecraft client)
     {
-        bool pressed = false;
-        while (_open.WasPressed())
-            pressed = true;
-        if (client.Level == null)
-            return;
-        if (pressed && client.Player != null && !ConsoleUIController.Instance.GetMenuDisplayed(client.Player.UserIndex))
-            Send(client.Player, BackpackOpening.FirstPack);
-        if (_requested == null)
-            return;
-        for (int pad = 0; pad < _requested.Length; pad++)
+        for (int pad = 0; pad < client.LocalPlayers.Length; pad++)
         {
-            if (!_requested[pad].HasValue)
+            bool pressed = false;
+            while (_open.WasPressed(pad))
+                pressed = true;
+            int? slot = _requested?[pad];
+            if (slot.HasValue)
+                _requested[pad] = null;
+            LocalPlayer player = client.LocalPlayers[pad];
+            if (client.Level == null || player == null)
                 continue;
-            int slot = _requested[pad].Value;
-            _requested[pad] = null;
-            if (client.LocalPlayers[pad] == null)
-                continue;
-            ConsoleUIController.Instance.CloseUIScenes(pad, false);
-            Send(client.LocalPlayers[pad], slot);
+            if (slot.HasValue)
+            {
+                ConsoleUIController.Instance.CloseUIScenes(pad, false);
+                Send(player, slot.Value);
+            }
+            else if (pressed && !ConsoleUIController.Instance.GetMenuDisplayed(pad))
+                Send(player, BackpackOpening.FirstPack);
         }
     }
 
