@@ -1,3 +1,4 @@
+using ArcBackpacks.Achievements;
 using ArcBackpacks.Storage;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
@@ -49,6 +50,7 @@ public sealed class FeedingUpgrade : FilteredUpgrade
     {
         ItemInstance bite = inventory.RemoveItem(slot, 1);
         ItemInstance left = bite.GetItem().FinishUsingItem(bite, host.Level, host.Player);
+        BackpackAchievements.Award(host.Player, BackpackAchievements.Fed);
         if (left.IsEmpty())
             return;
         host.Space.Insert(left);

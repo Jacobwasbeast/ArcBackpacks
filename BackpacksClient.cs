@@ -5,6 +5,7 @@ using Arc.Api.Client.KeyBindings;
 using Arc.Api.Client.Rendering;
 using Arc.Api.Client.Screen;
 using ArcBackpacks.Blocks;
+using ArcBackpacks.Hints;
 using ArcBackpacks.Menus;
 using ArcBackpacks.Music;
 using ArcBackpacks.Rendering;
@@ -24,6 +25,7 @@ namespace ArcBackpacks;
 public sealed class BackpacksClient : IClientModInitializer
 {
     private readonly PackNavigation _navigation = new();
+    private readonly PackHints _hints = new(GameNetworkManager.MaxLocalPlayers);
     private KeyBinding _open;
 
     public void OnInitializeClient()
@@ -54,6 +56,7 @@ public sealed class BackpacksClient : IClientModInitializer
         foreach (BackpackItem item in Backpacks.Packs)
             BackpackItemRenderer.Register(item);
         PackMusic.Register();
+        PackHints.Describe();
         ClientTickEvents.EndClientTick.Register(Tick);
         ButtonPromptCallback.Event.Register(OfferOpen);
         LivingEntityFeatureRendererRegistrationCallback.Event.Register((entityType, renderer, helper) =>
@@ -79,6 +82,7 @@ public sealed class BackpacksClient : IClientModInitializer
         for (int pad = 0; pad < client.LocalPlayers.Length; pad++)
         {
             _navigation.Tick(client, pad);
+            _hints.Follow(client, pad);
             bool pressed = false;
             while (_open.WasPressed(pad))
                 pressed = true;

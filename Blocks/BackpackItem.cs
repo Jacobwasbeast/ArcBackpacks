@@ -1,3 +1,4 @@
+using ArcBackpacks.Achievements;
 using ArcBackpacks.Menus;
 using ArcBackpacks.Storage;
 using ArcBackpacks.Upgrades;
@@ -82,6 +83,11 @@ public sealed class BackpackItem : BlockItem
                 ? server.Inventory.Selected
                 : PackSource.OffHand));
         return new InteractionResultHolder(InteractionResult.Success, pack);
+    }
+
+    public override void OnCraftedBy(ItemInstance itemInstance, Level level, Player player)
+    {
+        BackpackAchievements.Crafted(player, itemInstance);
     }
 
     public override void InventoryTick(ItemInstance itemInstance, Level level, Entity owner, int slot, bool selected)

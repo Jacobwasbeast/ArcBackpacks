@@ -62,6 +62,12 @@ Surround a stack upgrade with 4 gold blocks for 4 times, then 4 diamond blocks f
 
 Pickup to Blasting in the table also have an advanced version, made from the basic one with a diamond, 2 gold ingots and 3 redstone. It has a bigger filter and more settings. Advanced Refill can keep an item in a chosen slot, and the advanced furnaces take items and fuel from the pack by themselves.
 
+## Achievements and hints
+
+The Backpacks tab in the achievements menu has 12 achievements. The game's usual rules apply, so worlds that have been in creative mode do not count.
+
+Hints explain your first pack, upgrade, worn pack and placed pack. Each shows once per profile and follows the game's Hints setting. "What's This?" describes every pack and upgrade.
+
 ## Build
 
 Build the game's Release client first. Place ArcCurios and ArcBackpacks next to each other inside ArcMods, with ArcLoader, ArcLoaderAPI and ConsolesForever beside ArcMods.

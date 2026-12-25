@@ -1,3 +1,4 @@
+using ArcBackpacks.Achievements;
 using ArcBackpacks.Music;
 using ArcBackpacks.Upgrades;
 using ConsolesForever.Entities.Players;
@@ -32,6 +33,8 @@ public sealed class JukeboxStation : Station
             return false;
         Playing = button == Play && !GetItem(Disc).IsEmpty();
         _restart = Playing;
+        if (Playing)
+            BackpackAchievements.Award(player, BackpackAchievements.PlayedDisc);
         return true;
     }
 

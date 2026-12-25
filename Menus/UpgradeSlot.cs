@@ -1,3 +1,4 @@
+using ArcBackpacks.Achievements;
 using ArcBackpacks.Storage;
 using ArcBackpacks.Upgrades;
 using ConsolesForever.Entities.Players;
@@ -8,11 +9,20 @@ namespace ArcBackpacks.Menus;
 
 internal sealed class UpgradeSlot : Slot
 {
+    private readonly BackpackMenu _menu;
     private readonly BackpackStorage _pack;
 
-    internal UpgradeSlot(BackpackStorage pack, int index) : base(pack.Upgrades, index, 0, 0)
+    internal UpgradeSlot(BackpackMenu menu, BackpackStorage pack, int index) : base(pack.Upgrades, index, 0, 0)
     {
+        _menu = menu;
         _pack = pack;
+    }
+
+    public override void Set(ItemInstance item)
+    {
+        base.Set(item);
+        if (item.GetItem() is UpgradeItem upgrade)
+            BackpackAchievements.Installed(_menu.Player, upgrade, _pack.Upgrades);
     }
 
     public override bool MayPlace(ItemInstance item) => _pack.Upgrades.CanPlaceItem(ContainerSlot, item);

@@ -1,4 +1,5 @@
 using System;
+using ArcBackpacks.Achievements;
 using ArcBackpacks.Storage;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Items;
@@ -32,6 +33,8 @@ public sealed class DepositUpgrade : FilteredUpgrade
                 inventory.SetChanged();
         }
 
+        if (moved)
+            BackpackAchievements.Award(host.Player, BackpackAchievements.Unloaded);
         return moved;
     }
 

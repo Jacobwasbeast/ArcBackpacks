@@ -10,6 +10,7 @@ using Arc.Api.Recipes;
 using Arc.Api.Registries;
 using Arc.Api.ScreenHandler;
 using Arc.Api.Util;
+using ArcBackpacks.Achievements;
 using ArcBackpacks.Blocks;
 using ArcBackpacks.Menus;
 using ArcBackpacks.Music;
@@ -31,6 +32,7 @@ public sealed class Backpacks : IModInitializer
     internal static BlockEntityType<BackpackBlockEntity> EntityType { get; private set; }
     internal static ScreenHandlerType<BackpackMenu> MenuType { get; private set; }
     internal static List<BackpackItem> Packs { get; } = new();
+    internal static List<Item> Upgrades { get; } = new();
 
     public void OnInitialize()
     {
@@ -39,6 +41,7 @@ public sealed class Backpacks : IModInitializer
         CraftingRecipeTypeRegistry.Register(new Identifier(Mod + "dye_backpack"), json => new BackpackDyeRecipe());
         RegisterPacks();
         RegisterUpgrades();
+        BackpackAchievements.Register();
         MenuType = ScreenHandlerRegistry.RegisterExtended(new Identifier(Mod + "backpack"),
             (syncId, inventory, buffer) => new BackpackMenu(inventory, buffer));
         BackpackOpening.Register();
@@ -111,8 +114,8 @@ public sealed class Backpacks : IModInitializer
 
         void Register(string name, Item item)
         {
-            Registry.Register(Registry.Items, Mod + name,
-                new ArcItemSettings().MaxCount(16).Group(ItemGroup.Tools).Apply(item));
+            Upgrades.Add(Registry.Register(Registry.Items, Mod + name,
+                new ArcItemSettings().MaxCount(16).Group(ItemGroup.Tools).Apply(item)));
         }
     }
 

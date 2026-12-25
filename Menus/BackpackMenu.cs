@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Arc.Api.Networking;
 using Arc.Api.ScreenHandler;
+using ArcBackpacks.Achievements;
 using ArcBackpacks.Blocks;
 using ArcBackpacks.Stations;
 using ArcBackpacks.Storage;
@@ -48,7 +49,7 @@ public sealed class BackpackMenu : AbstractContainerMenu, ITypedScreenHandler
         for (int slot = 0; slot < Capacity; slot++)
             AddSlot(new BackpackSlot(this, storage.Inventory, slot));
         for (int slot = 0; slot < UpgradeCount; slot++)
-            AddSlot(new UpgradeSlot(storage, slot));
+            AddSlot(new UpgradeSlot(this, storage, slot));
         var unused = new SimpleContainer("Unused", 0);
         for (int slot = 0; slot < FilterSlots; slot++)
             AddSlot(new FilterSlot(this, unused, slot));
@@ -186,6 +187,7 @@ public sealed class BackpackMenu : AbstractContainerMenu, ITypedScreenHandler
             return;
         ReturnLeftovers((ServerPlayer)player);
         BackpackItem.MarkHoldsPacks(Pack, _storage.Inventory);
+        BackpackAchievements.Closed(player, _storage.Inventory);
     }
 
     public override bool ClickMenuButton(Player player, int id)
