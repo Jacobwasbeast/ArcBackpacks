@@ -1,10 +1,23 @@
 {
-  "type": "minecraft:smithing",
-  "base": {
-    "item": "arcbackpacks:refill_upgrade"
-  },
-  "addition": {
-    "item": "minecraft:gold_block"
+  "type": "arcbackpacks:keep_data",
+  "pattern": [
+    " D ",
+    "GPG",
+    "RRR"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "arcbackpacks:refill_upgrade"
+    }
   },
   "result": {
     "item": "arcbackpacks:advanced_refill_upgrade"

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RSR",
+    "SBS",
+    "RSR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "arcbackpacks:upgrade_base"
+    }
+  },
+  "result": {
+    "item": "arcbackpacks:filter_upgrade"
+  }
+}

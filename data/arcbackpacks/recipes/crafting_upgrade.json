@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " T ",
+    "IBI",
+    " C "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "arcbackpacks:upgrade_base"
+    }
+  },
+  "result": {
+    "item": "arcbackpacks:crafting_upgrade"
+  }
+}

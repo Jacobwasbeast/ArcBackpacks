@@ -1,10 +1,23 @@
 {
-  "type": "minecraft:smithing",
-  "base": {
-    "item": "arcbackpacks:magnet_upgrade"
-  },
-  "addition": {
-    "item": "minecraft:gold_block"
+  "type": "arcbackpacks:keep_data",
+  "pattern": [
+    " D ",
+    "GPG",
+    "RRR"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "arcbackpacks:magnet_upgrade"
+    }
   },
   "result": {
     "item": "arcbackpacks:advanced_magnet_upgrade"

@@ -4,14 +4,17 @@ ArcBackpacks adds wearable, placeable backpacks with upgrades to Consoles Foreve
 
 ## Backpacks
 
-Craft the nine-slot leather pack with string in the top corners, a chest in the center and leather in the remaining six squares. At a smithing table, put your current pack on the left and stack the required materials on the right. Each upgrade doubles storage and keeps the contents.
+Craft the leather pack with string in the top corners, a chest in the center and leather in the remaining six squares. To make the next pack, put your current one in the center of a crafting table and surround it with eight of the material below. A diamond pack becomes a netherite pack at a smithing table. The contents, upgrades and color stay with the pack.
 
-| Upgrade | Material | Slots |
-| --- | --- | ---: |
-| Leather to iron | 1 iron block | 18 |
-| Iron to gold | 2 gold blocks | 36 |
-| Gold to diamond | 4 diamond blocks | 72 |
-| Diamond to netherite | 1 netherite ingot | 144 |
+| Pack | Made with | Slots | Upgrades |
+| --- | --- | ---: | ---: |
+| Leather | 6 leather, 2 string, chest | 27 | 1 |
+| Iron | 8 iron ingots | 54 | 2 |
+| Gold | 8 gold ingots | 81 | 3 |
+| Diamond | 8 diamonds | 108 | 5 |
+| Netherite | 1 netherite ingot, smithing table | 120 | 7 |
+
+Craft a pack with one or more dyes to color its cloth. Dyes mix the way they do on leather armor.
 
 Wear a pack in the back slot beside your inventory. There are five ways to open one:
 
@@ -23,25 +26,41 @@ Wear a pack in the back slot beside your inventory. There are five ways to open 
 
 Press the eye beside a worn pack to hide it on your player. It still opens and its upgrades still work.
 
-Sneak while using the pack on a block to place it. Breaking it drops the filled pack when block drops are enabled. A backpack cannot hold another backpack.
+Sneak while using the pack on a block to place it. Breaking it drops the filled pack when block drops are enabled. A backpack can hold other backpacks only with an Inception Upgrade.
 
-The buttons beside the inventory sort the pack and store items it already holds. Press F1 to sort and Page Up to store, or click the right stick and press LT on a controller.
+The two buttons at the top of the pack sort it and store items it already holds. Press F1 to sort and Page Up to store, or click the right stick and press LT on a controller.
 
 Contents are saved with the world and the pack carries only an ID, so a pack moved to another world opens empty.
 
 ## Upgrades
 
-Upgrades go in the slots on the pack's second page. Leather holds one, and each better pack holds one more.
+Put upgrades in the slots on the left of the pack. Each one adds a tab on the right with its settings. On a controller, LB and RB move between them. On a touch screen, each upgrade has its own page along the top: tap an empty one with an upgrade selected to put it in.
 
-| Upgrade | What it does | Recipe |
+Every upgrade below needs an upgrade base, which is leather with 4 iron ingots and 4 string.
+
+| Upgrade | What it does | Also needs |
 | --- | --- | --- |
-| Pickup | Items you pick up go into the pack first | Upgrade base, sticky piston, 2 string, 3 redstone |
-| Magnet | Pulls items within 3 blocks into the pack, or 5 when advanced | Pickup upgrade, 3 iron ingots, 2 ender pearls, redstone, lapis lazuli |
-| Refill | Keeps a full stack of each listed item in your inventory | Upgrade base, 2 iron ingots, ender pearl, 2 redstone, chest |
+| Pickup | Items you pick up go into the pack first | Sticky piston, 2 string, 3 redstone |
+| Magnet | Pulls in items within 3 blocks, or 5 when advanced | Pickup upgrade in place of the base, 3 iron ingots, 2 ender pearls, redstone, lapis lazuli |
+| Refill | Keeps a full stack of each listed item in your inventory | 2 iron ingots, ender pearl, 2 redstone, chest |
+| Filter | Chooses what hoppers can put in and take out of a placed pack | 4 redstone, 4 string |
+| Deposit | Sneak and use the pack on a container to empty the pack into it | Piston, 2 iron ingots, 2 redstone, chest |
+| Restock | Sneak and use the pack on a container to fill the pack from it | Sticky piston, 2 iron ingots, 2 redstone, chest |
+| Void | Destroys listed items | Ender pearl, 3 obsidian, 2 redstone |
+| Feeding | Feeds you from the pack | Golden carrot, golden apple, glistering melon slice, ender pearl |
+| Compacting | Crafts items into their blocks | 2 iron ingots, 4 pistons, 2 redstone |
+| Tool Swapper | Puts the right tool in your hand when you hit something | Wooden sword, pickaxe, axe and shovel, 2 iron ingots, 2 redstone |
+| Smelting, Smoking, Blasting | A furnace, smoker or blast furnace in the pack | The matching block, 3 iron ingots, 4 redstone |
+| Crafting | A crafting table in the pack | Crafting table, 2 iron ingots, chest |
+| Stonecutter | A stonecutter in the pack | Stonecutter, 2 iron ingots, redstone |
+| Jukebox | Plays a music disc while you carry the pack | Jukebox, 2 iron ingots, redstone |
+| Everlasting | A dropped pack never burns or disappears | 6 end crystals, 2 nether stars |
+| Inception | Lets the pack hold other packs | Nether star, 3 diamonds, 4 eyes of ender |
+| Iron Stack | Each slot holds 2 times as many items | 4 iron blocks |
 
-The upgrade base is leather with 4 iron ingots and 4 string. Add a gold block to any upgrade at a smithing table to make it advanced. Advanced upgrades have a bigger filter. Pickup and Magnet can also match every item from the same mod, and Refill can keep an item in a chosen slot.
+Surround a stack upgrade with 4 gold blocks for 4 times, then 4 diamond blocks for 8 times. A netherite ingot at a smithing table makes it 16 times.
 
-Pickup and Magnet filters can block the listed items, allow only those, or allow only what the pack already holds.
+Pickup to Blasting in the table also have an advanced version, made from the basic one with a diamond, 2 gold ingots and 3 redstone. It has a bigger filter and more settings. Advanced Refill can keep an item in a chosen slot, and the advanced furnaces take items and fuel from the pack by themselves.
 
 ## Build
 

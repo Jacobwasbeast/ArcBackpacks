@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "arcbackpacks",
   "name": "ArcBackpacks",
-  "version": "0.3.0",
-  "description": "Wearable backpacks with tiered storage and sorting.",
+  "version": "0.4.0",
+  "description": "Wearable backpacks you can dye, upgrade and craft in.",
   "license": "GPL-3.0-or-later",
   "assembly": "ArcBackpacks.dll",
   "entrypoints": {
@@ -16,7 +16,7 @@
   },
   "depends": {
     "arcloader": ">=0.2.0",
-    "arc-api": ">=0.63.0",
+    "arc-api": ">=0.64.0",
     "arccurios": ">=0.4.0"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MBM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:gold_block"
+    },
+    "B": {
+      "item": "arcbackpacks:iron_stack_upgrade"
+    }
+  },
+  "result": {
+    "item": "arcbackpacks:gold_stack_upgrade"
+  }
+}

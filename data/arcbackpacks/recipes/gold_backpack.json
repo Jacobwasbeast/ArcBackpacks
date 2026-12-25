@@ -1,11 +1,17 @@
 {
-  "type": "arcbackpacks:smithing",
-  "base": {
-    "item": "arcbackpacks:iron_backpack"
-  },
-  "addition": {
-    "item": "minecraft:gold_block",
-    "count": 2
+  "type": "arcbackpacks:keep_data",
+  "pattern": [
+    "MMM",
+    "MBM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "arcbackpacks:iron_backpack"
+    }
   },
   "result": {
     "item": "arcbackpacks:gold_backpack"

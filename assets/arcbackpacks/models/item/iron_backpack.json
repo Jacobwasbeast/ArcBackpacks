@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "arcbackpacks:item/iron_backpack"
-  }
-}
+{"parent": "minecraft:builtin/entity", "textures": {"particle": "arcbackpacks:block/iron_backpack"}}

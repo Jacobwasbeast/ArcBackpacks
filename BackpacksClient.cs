@@ -1,38 +1,44 @@
-using System;
 using Arc;
 using Arc.Api.Client.Event.Lifecycle;
 using Arc.Api.Client.Hints;
 using Arc.Api.Client.KeyBindings;
-using Arc.Api.Client.Networking;
 using Arc.Api.Client.Rendering;
 using Arc.Api.Client.Screen;
-using Arc.Api.Network;
-using Arc.Api.Networking;
+using ArcBackpacks.Blocks;
+using ArcBackpacks.Menus;
+using ArcBackpacks.Music;
+using ArcBackpacks.Rendering;
+using ArcBackpacks.Screens;
+using ArcBackpacks.Screens.Stations;
+using ArcBackpacks.Stations;
 using ConsolesForever.Client;
 using ConsolesForever.Client.Gui.Scenes;
 using ConsolesForever.Client.Players;
-using ConsolesForever.Menus;
 using ConsolesForever.Client.Renderer.Entities.Players;
+using ConsolesForever.Menus;
+using ConsolesForever.Network;
 using ConsolesForever.Platform.Pc;
 
 namespace ArcBackpacks;
 
 public sealed class BackpacksClient : IClientModInitializer
 {
-    private Action<LocalPlayer>[] _afterClose;
+    private readonly PackNavigation _navigation = new();
     private KeyBinding _open;
 
     public void OnInitializeClient()
     {
         ScreenRegistry.Register(Backpacks.MenuType,
-            (handler, inventory, title) => new BackpackScreen(handler, inventory, title));
+            (handler, inventory, title) => new BackpackScreen(handler, inventory, title, _navigation));
+        RegisterStationViews();
         _open = KeyBindingHelper.RegisterKeyBinding(new KeyBinding("key.arcbackpacks.open", Sdl3.SdlScancodeB,
             "category.arcbackpacks"));
-        InventorySlotAction open = new InventorySlotAction("gui.arcbackpacks.prompt.open", (screen, slot) =>
+        var open = new InventorySlotAction("gui.arcbackpacks.prompt.open", (screen, slot) =>
         {
             var inventory = (InventoryMenu)screen.Menu;
-            int pack = slot.Container == inventory.Player.Inventory ? slot.ContainerSlot : Backpacks.WornSlot;
-            CloseThen(screen.GetPad(), player => Send(player, pack));
+            _navigation.Open(screen.GetPad(), PackSource.At(slot.Container == inventory.Player.Inventory
+                ? slot.ContainerSlot
+                : Backpacks.WornSlot));
         });
         InventorySlotAction.Secondary.Register((screen, slot) =>
         {
@@ -43,8 +49,11 @@ public sealed class BackpacksClient : IClientModInitializer
                 ? open
                 : null;
         });
-        BackpackTabs.Register(pad => CloseThen(pad, player => Send(player, BackpackOpening.FirstPack)),
-            pad => CloseThen(pad, _ => Screens.OpenInventory(pad)));
+        new BackpackTabs(_navigation).Register();
+        BackpackColours.Register();
+        foreach (BackpackItem item in Backpacks.Packs)
+            BackpackItemRenderer.Register(item);
+        PackMusic.Register();
         ClientTickEvents.EndClientTick.Register(Tick);
         ButtonPromptCallback.Event.Register(OfferOpen);
         LivingEntityFeatureRendererRegistrationCallback.Event.Register((entityType, renderer, helper) =>
@@ -54,40 +63,30 @@ public sealed class BackpacksClient : IClientModInitializer
         });
     }
 
-    private void CloseThen(int pad, Action<LocalPlayer> open)
+    private static void RegisterStationViews()
     {
-        _afterClose ??= new Action<LocalPlayer>[Minecraft.GetInstance().LocalPlayers.Length];
-        _afterClose[pad] = open;
+        StationViews.Register(CraftingStation.Kind, () => new CraftingView());
+        StationViews.Register(StonecutterStation.Kind, () => new StonecutterView());
+        StationViews.Register(JukeboxStation.Kind, () => new JukeboxView());
+        StationViews.Register("smelting", () => new CookingView());
+        StationViews.Register("smoking", () => new CookingView());
+        StationViews.Register("blasting", () => new CookingView());
     }
 
     private void Tick(Minecraft client)
     {
+        PackMusic.Follow(client);
         for (int pad = 0; pad < client.LocalPlayers.Length; pad++)
         {
+            _navigation.Tick(client, pad);
             bool pressed = false;
             while (_open.WasPressed(pad))
                 pressed = true;
-            Action<LocalPlayer> afterClose = _afterClose?[pad];
-            if (afterClose != null)
-                _afterClose[pad] = null;
             LocalPlayer player = client.LocalPlayers[pad];
-            if (client.Level == null || player == null)
-                continue;
-            if (afterClose != null)
-            {
-                ConsoleUIController.Instance.CloseUIScenes(pad, false);
-                afterClose(player);
-            }
-            else if (pressed && !ConsoleUIController.Instance.GetMenuDisplayed(pad))
-                Send(player, BackpackOpening.FirstPack);
+            if (pressed && client.Level != null && player != null &&
+                !ConsoleUIController.Instance.GetMenuDisplayed(pad))
+                PackNavigation.Send(player, PackSource.FirstPack);
         }
-    }
-
-    private static void Send(LocalPlayer player, int slot)
-    {
-        PacketByteBuf buffer = PacketByteBufs.Create();
-        buffer.WriteByte(slot);
-        player.PacketListener.Send(ClientPlayNetworking.CreateC2SPacket(BackpackOpening.Channel, buffer));
     }
 
     private static void OfferOpen(ButtonPrompts prompts)

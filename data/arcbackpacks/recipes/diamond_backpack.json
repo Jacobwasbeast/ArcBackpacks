@@ -1,11 +1,17 @@
 {
-  "type": "arcbackpacks:smithing",
-  "base": {
-    "item": "arcbackpacks:gold_backpack"
-  },
-  "addition": {
-    "item": "minecraft:diamond_block",
-    "count": 4
+  "type": "arcbackpacks:keep_data",
+  "pattern": [
+    "MMM",
+    "MBM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "arcbackpacks:gold_backpack"
+    }
   },
   "result": {
     "item": "arcbackpacks:diamond_backpack"

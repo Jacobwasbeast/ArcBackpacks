@@ -1,0 +1,25 @@
+{
+  "type": "arcbackpacks:keep_data",
+  "pattern": [
+    " D ",
+    "GPG",
+    "RRR"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "arcbackpacks:deposit_upgrade"
+    }
+  },
+  "result": {
+    "item": "arcbackpacks:advanced_deposit_upgrade"
+  }
+}
