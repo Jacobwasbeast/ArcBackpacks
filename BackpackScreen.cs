@@ -151,6 +151,10 @@ public sealed partial class BackpackScreen : HandledScreen<BackpackMenu>
             LayoutPicker();
     }
 
+    protected override float SideTabTop() => StageY(BodyY + SideTabInset);
+
+    protected override bool ShowsSideTabs() => !_picking;
+
     public override void DrawScene(MenuPainter painter)
     {
         bool upgrades = handler.ShowsUpgrades;
