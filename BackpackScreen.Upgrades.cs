@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ConsolesForever.Client.Gui.Components;
 using ConsolesForever.Client.Gui.Scenes.Containers;
@@ -148,7 +149,14 @@ public sealed partial class BackpackScreen
 
     private void DrawDescription(MenuPainter painter, UpgradeItem upgrade)
     {
-        string key = upgrade.Kind.ToString().ToLowerInvariant() + (upgrade.Advanced ? ".advanced" : ".basic");
+        string kind = upgrade.Kind switch
+        {
+            UpgradeKind.Pickup => "pickup",
+            UpgradeKind.Magnet => "magnet",
+            UpgradeKind.Refill => "refill",
+            _ => throw new InvalidOperationException("No description for upgrade " + (int)upgrade.Kind)
+        };
+        string key = kind + (upgrade.Advanced ? ".advanced" : ".basic");
         if (_rows == ShownRows)
         {
             StageWell(painter, SettingsX, ListY + TextTop, SettingsRight, ListY + TextBottom, MenuLegacyArt.WellFill);
