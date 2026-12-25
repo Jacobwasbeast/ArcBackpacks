@@ -4,6 +4,7 @@
   "name": "ArcBackpacks",
   "version": "0.3.0",
   "description": "Wearable backpacks with tiered storage and sorting.",
+  "license": "GPL-3.0-or-later",
   "assembly": "ArcBackpacks.dll",
   "entrypoints": {
     "main": [

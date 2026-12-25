@@ -48,3 +48,7 @@ Pickup and Magnet filters can block the listed items, allow only those, or allow
 Build the game's Release client first. Place ArcCurios and ArcBackpacks next to each other inside ArcMods, with ArcLoader, ArcLoaderAPI and ConsolesForever beside ArcMods.
 
 Run `dotnet build -c Release` with .NET 10 from ArcBackpacks. The build also compiles ArcCurios. Each mod has its own `bin/Release/net10.0` output. Keep the two mod folders separate and load both with Arc API.
+
+## License
+
+GNU General Public License, version 3 or later. See [LICENSE](LICENSE).
