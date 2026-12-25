@@ -13,12 +13,15 @@ Craft the nine-slot leather pack with string in the top corners, a chest in the 
 | Gold to diamond | 4 diamond blocks | 72 |
 | Diamond to netherite | 1 netherite ingot | 144 |
 
-Wear a pack in the back slot beside your inventory. There are four ways to open one:
+Wear a pack in the back slot beside your inventory. There are five ways to open one:
 
 - Press B for the pack you're wearing, or the first one in your inventory. The key and a controller button can be set in the controls menu.
+- Press the backpack tab on the left of your inventory. The chest tab in the pack takes you back.
 - Use a pack in your hand.
 - Right-click a pack in your inventory, or press X on a controller.
 - Use a placed pack.
+
+Press the eye beside a worn pack to hide it on your player. It still opens and its upgrades still work.
 
 Sneak while using the pack on a block to place it. Breaking it drops the filled pack when block drops are enabled. A backpack cannot hold another backpack.
 

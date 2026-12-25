@@ -70,6 +70,17 @@ public sealed class Backpacks : IModInitializer
         return stack.GetItem() is BackpackItem ? stack : ItemInstance.Empty;
     }
 
+    internal static int? FindPack(Player player)
+    {
+        for (int slot = WornSlot; slot < player.Inventory.GetContainerSize(); slot++)
+        {
+            if (!PackAt(player, slot).IsEmpty())
+                return slot;
+        }
+
+        return null;
+    }
+
     public static ItemInstance WornBy(Player player)
     {
         ItemInstance stack = Curios.Of(player)?.Get(CurioSlots.Back) ?? ItemInstance.Empty;

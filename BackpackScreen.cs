@@ -415,8 +415,8 @@ public sealed partial class BackpackScreen : HandledScreen<BackpackMenu>
         float y = BodyY - TabHeight + (active ? 0.0f : 3.0f);
         MenuLegacyArt.JoinedTab(painter, StageX(x), StageY(y), StageX(x + TabWidth), StageY(BodyY), active,
             index == 0 && OnTouch, false, 1.0f);
-        StageItem(index == 0 ? handler.Pack : _upgradesIcon, x + (TabWidth - TabIcon) * 0.5f, y + TitleTop, TabIcon,
-            1.0f);
+        DrawItemAt(index == 0 ? handler.Pack : _upgradesIcon, Snap(StageX(x + (TabWidth - TabIcon) * 0.5f)),
+            Snap(StageY(y + TitleTop)), TabIcon * StageScale, 1.0f, false);
     }
 
     private void DrawBumpers(MenuPainter painter)

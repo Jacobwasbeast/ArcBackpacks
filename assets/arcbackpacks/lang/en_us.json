@@ -13,6 +13,8 @@
   "item.arcbackpacks.advanced_refill_upgrade": "Advanced Refill",
   "gui.arcbackpacks.contents": "Contents",
   "gui.arcbackpacks.upgrades": "Upgrades",
+  "gui.arcbackpacks.backpack": "Backpack",
+  "gui.arcbackpacks.inventory": "Inventory",
   "gui.arcbackpacks.filter": "Filter",
   "gui.arcbackpacks.sort": "Sort",
   "gui.arcbackpacks.store_matching": "Store Matching Items",

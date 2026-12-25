@@ -1,3 +1,4 @@
+using System;
 using Arc;
 using Arc.Api.Client.Event.Lifecycle;
 using Arc.Api.Client.Hints;
@@ -18,7 +19,7 @@ namespace ArcBackpacks;
 
 public sealed class BackpacksClient : IClientModInitializer
 {
-    private int?[] _requested;
+    private Action<LocalPlayer>[] _afterClose;
     private KeyBinding _open;
 
     public void OnInitializeClient()
@@ -30,10 +31,8 @@ public sealed class BackpacksClient : IClientModInitializer
         InventorySlotAction open = new InventorySlotAction("gui.arcbackpacks.prompt.open", (screen, slot) =>
         {
             var inventory = (InventoryMenu)screen.Menu;
-            _requested ??= new int?[Minecraft.GetInstance().LocalPlayers.Length];
-            _requested[screen.GetPad()] = slot.Container == inventory.Player.Inventory
-                ? slot.ContainerSlot
-                : Backpacks.WornSlot;
+            int pack = slot.Container == inventory.Player.Inventory ? slot.ContainerSlot : Backpacks.WornSlot;
+            CloseThen(screen.GetPad(), player => Send(player, pack));
         });
         InventorySlotAction.Secondary.Register((screen, slot) =>
         {
@@ -44,6 +43,8 @@ public sealed class BackpacksClient : IClientModInitializer
                 ? open
                 : null;
         });
+        BackpackTabs.Register(pad => CloseThen(pad, player => Send(player, BackpackOpening.FirstPack)),
+            pad => CloseThen(pad, _ => Screens.OpenInventory(pad)));
         ClientTickEvents.EndClientTick.Register(Tick);
         ButtonPromptCallback.Event.Register(OfferOpen);
         LivingEntityFeatureRendererRegistrationCallback.Event.Register((entityType, renderer, helper) =>
@@ -53,6 +54,12 @@ public sealed class BackpacksClient : IClientModInitializer
         });
     }
 
+    private void CloseThen(int pad, Action<LocalPlayer> open)
+    {
+        _afterClose ??= new Action<LocalPlayer>[Minecraft.GetInstance().LocalPlayers.Length];
+        _afterClose[pad] = open;
+    }
+
     private void Tick(Minecraft client)
     {
         for (int pad = 0; pad < client.LocalPlayers.Length; pad++)
@@ -60,16 +67,16 @@ public sealed class BackpacksClient : IClientModInitializer
             bool pressed = false;
             while (_open.WasPressed(pad))
                 pressed = true;
-            int? slot = _requested?[pad];
-            if (slot.HasValue)
-                _requested[pad] = null;
+            Action<LocalPlayer> afterClose = _afterClose?[pad];
+            if (afterClose != null)
+                _afterClose[pad] = null;
             LocalPlayer player = client.LocalPlayers[pad];
             if (client.Level == null || player == null)
                 continue;
-            if (slot.HasValue)
+            if (afterClose != null)
             {
                 ConsoleUIController.Instance.CloseUIScenes(pad, false);
-                Send(player, slot.Value);
+                afterClose(player);
             }
             else if (pressed && !ConsoleUIController.Instance.GetMenuDisplayed(pad))
                 Send(player, BackpackOpening.FirstPack);

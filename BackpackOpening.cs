@@ -31,7 +31,7 @@ internal sealed class BackpackOpening : IExtendedScreenHandlerFactory
         ServerPlayNetworking.RegisterGlobalReceiver(Channel, (server, player, handler, buffer, sender) =>
         {
             int slot = buffer.ReadByte();
-            Open(player, slot == FirstPack ? FindPack(player) : slot);
+            Open(player, slot == FirstPack ? Backpacks.FindPack(player) ?? slot : slot);
         });
     }
 
@@ -60,16 +60,5 @@ internal sealed class BackpackOpening : IExtendedScreenHandlerFactory
         buf.WriteItemStack(_pack);
         buf.WriteVarInt(_storage.Inventory.Size);
         buf.WriteVarInt(_storage.Upgrades.Size);
-    }
-
-    private static int FindPack(ServerPlayer player)
-    {
-        for (int slot = Backpacks.WornSlot; slot < player.Inventory.GetContainerSize(); slot++)
-        {
-            if (!Backpacks.PackAt(player, slot).IsEmpty())
-                return slot;
-        }
-
-        return FirstPack;
     }
 }

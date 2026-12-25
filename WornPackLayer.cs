@@ -1,3 +1,4 @@
+using ArcCurios;
 using ConsolesForever.Client;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Renderer.Entities;
@@ -30,7 +31,7 @@ internal sealed class WornPackLayer : RenderLayer
         if (entity is not Player player || player.IsInvisible() || player.IsSpectator())
             return;
         ItemInstance pack = Backpacks.WornBy(player);
-        if (pack.GetItem() is not BackpackItem item)
+        if (pack.GetItem() is not BackpackItem item || !Curios.Of(player).IsShown(CurioSlots.Back))
             return;
         bool armoured = !player.GetItemSlot(EquipmentSlot.Chest).IsEmpty();
         GlStateManager.PushMatrix();

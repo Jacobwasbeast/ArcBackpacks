@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "arcbackpacks",
   "name": "ArcBackpacks",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Wearable backpacks with tiered storage and sorting.",
   "assembly": "ArcBackpacks.dll",
   "entrypoints": {
@@ -15,7 +15,7 @@
   },
   "depends": {
     "arcloader": ">=0.2.0",
-    "arc-api": ">=0.61.0",
-    "arccurios": ">=0.2.0"
+    "arc-api": ">=0.63.0",
+    "arccurios": ">=0.4.0"
   }
 }
