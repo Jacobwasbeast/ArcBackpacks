@@ -11,5 +11,6 @@ public static class RecipeHooks
     public static void AddOurs(Recipes self, ref CallbackInfo ci)
     {
         CraftingSlots.Arrange(self.GetRecipes(RecipeCategory.Crafting));
+        DyeMenuRecipes.Add(self);
     }
 }

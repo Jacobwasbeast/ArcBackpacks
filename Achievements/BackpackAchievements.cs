@@ -69,6 +69,8 @@ internal static class BackpackAchievements
         Award(player, WasInGrid(player, pack.GetItem()) ? s_dyed : s_made[pack.GetItem()]);
     }
 
+    internal static void Dyed(Player player) => Award(player, s_dyed);
+
     internal static void Installed(Player player, UpgradeItem upgrade, UpgradeInventory upgrades)
     {
         Award(player, s_upgraded);

@@ -14,7 +14,7 @@ Craft the leather pack with string in the top corners, a chest in the center and
 | Diamond | 8 diamonds | 108 | 5 |
 | Netherite | 1 netherite ingot, smithing table | 120 | 7 |
 
-Craft a pack with one or more dyes to color its cloth. Dyes mix the way they do on leather armor.
+Craft a pack with one or more dyes to color its cloth. Dyes mix the way they do on leather armor. Legacy crafting has a backpack section in its dye tab.
 
 Wear a pack in the back slot beside your inventory. There are five ways to open one:
 
