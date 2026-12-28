@@ -12,6 +12,7 @@ using Arc.Api.ScreenHandler;
 using Arc.Api.Util;
 using ArcBackpacks.Achievements;
 using ArcBackpacks.Blocks;
+using ArcBackpacks.Crafting;
 using ArcBackpacks.Menus;
 using ArcBackpacks.Music;
 using ArcBackpacks.Upgrades;
@@ -75,8 +76,10 @@ public sealed class Backpacks : IModInitializer
                 ArcBlockSettings.Of(Material.Wool).Strength(0.8f).Sounds(SoundType.Cloth).NonOpaque()
                     .Apply(new BackpackBlock(capacity, upgradeSlots)));
             builder.AddBlock(block);
-            Packs.Add(Registry.Register(Registry.Items, Mod + name,
-                settings.MaxCount(1).Group(ItemGroup.Tools).Apply(new BackpackItem(block))));
+            BackpackItem pack = Registry.Register(Registry.Items, Mod + name,
+                settings.MaxCount(1).Group(ItemGroup.Tools).Apply(new BackpackItem(block)));
+            Packs.Add(pack);
+            CraftingSlots.AddPack(pack);
         }
     }
 
@@ -109,13 +112,20 @@ public sealed class Backpacks : IModInitializer
         void RegisterBoth(string name, Func<bool, UpgradeItem> create)
         {
             Register(name + "_upgrade", create(false));
-            Register("advanced_" + name + "_upgrade", create(true));
+            CraftingSlots.AddAdvancedUpgrade(RegisterItem("advanced_" + name + "_upgrade", create(true)));
         }
 
         void Register(string name, Item item)
         {
-            Upgrades.Add(Registry.Register(Registry.Items, Mod + name,
-                new ArcItemSettings().MaxCount(16).Group(ItemGroup.Tools).Apply(item)));
+            CraftingSlots.AddUpgrade(RegisterItem(name, item));
+        }
+
+        Item RegisterItem(string name, Item item)
+        {
+            Registry.Register(Registry.Items, Mod + name,
+                new ArcItemSettings().MaxCount(16).Group(ItemGroup.Tools).Apply(item));
+            Upgrades.Add(item);
+            return item;
         }
     }
 
