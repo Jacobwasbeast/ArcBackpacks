@@ -16,7 +16,7 @@ Craft the leather pack with string in the top corners, a chest in the center and
 
 Craft a pack with one or more dyes to color its cloth. Dyes mix the way they do on leather armor. Legacy crafting has a backpack section in its dye tab.
 
-Wear a pack in the back slot beside your inventory. There are five ways to open one:
+To wear a pack, press the ring on your picture in the inventory and put it in the back slot. There are five ways to open one:
 
 - Press B for the pack you're wearing, or the first one in your inventory. The key and a controller button can be set in the controls menu.
 - Press the backpack tab on the left of your inventory. The chest tab in the pack takes you back.

@@ -201,7 +201,7 @@
   "block.arcbackpacks.diamond_backpack.hint": "Has 108 slots and room for 5 upgrades. Add a netherite ingot at a smithing table to make a netherite backpack.",
   "block.arcbackpacks.netherite_backpack.hint": "Has 120 slots and room for 7 upgrades. It doesn't burn in lava.",
   "item.arcbackpacks.upgrade_base.hint": "Every backpack upgrade starts with one of these. Craft it together with other items.",
-  "hint.arcbackpacks.carried": "Use the backpack to open it, or wear it in the back slot beside your inventory.",
+  "hint.arcbackpacks.carried": "Use the backpack to open it. To wear it, press the ring on your picture in the inventory and use the back slot.",
   "hint.arcbackpacks.worn": "Open your inventory and press the backpack tab to look inside the backpack you are wearing.",
   "hint.arcbackpacks.upgrade": "Open a backpack and put this in one of its upgrade slots.",
   "hint.arcbackpacks.placed": "Use a placed backpack to open it. Break it to pick it up with everything still inside.",
