@@ -1,5 +1,6 @@
 {
   "type": "arcbackpacks:keep_data",
+  "group": "arcbackpacks_advanced_upgrades",
   "pattern": [
     " D ",
     "GPG",
