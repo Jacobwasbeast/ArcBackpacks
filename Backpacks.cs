@@ -35,8 +35,11 @@ public sealed class Backpacks : IModInitializer
     internal static List<BackpackItem> Packs { get; } = new();
     internal static List<Item> Upgrades { get; } = new();
 
+    private static ItemGroup s_group;
+
     public void OnInitialize()
     {
+        s_group = ArcItemGroupBuilder.Build(new Identifier(Mod + "backpacks"), () => new ItemInstance(Packs[0]));
         Curios.RequestSlot(CurioSlots.Back);
         CraftingRecipeTypeRegistry.Register(new Identifier(Mod + "keep_data"), ReadKeepingData);
         CraftingRecipeTypeRegistry.Register(new Identifier(Mod + "dye_backpack"), json => new BackpackDyeRecipe());
@@ -77,7 +80,7 @@ public sealed class Backpacks : IModInitializer
                     .Apply(new BackpackBlock(capacity, upgradeSlots)));
             builder.AddBlock(block);
             BackpackItem pack = Registry.Register(Registry.Items, Mod + name,
-                settings.MaxCount(1).Group(ItemGroup.Tools).Apply(new BackpackItem(block)));
+                settings.MaxCount(1).Group(s_group).Apply(new BackpackItem(block)));
             Packs.Add(pack);
             CraftingSlots.AddPack(pack);
         }
@@ -123,7 +126,7 @@ public sealed class Backpacks : IModInitializer
         Item RegisterItem(string name, Item item)
         {
             Registry.Register(Registry.Items, Mod + name,
-                new ArcItemSettings().MaxCount(16).Group(ItemGroup.Tools).Apply(item));
+                new ArcItemSettings().MaxCount(16).Group(s_group).Apply(item));
             Upgrades.Add(item);
             return item;
         }
